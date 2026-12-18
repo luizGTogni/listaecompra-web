@@ -1,0 +1,13 @@
+{
+  "$schema": "https://json.schemastore.org/tsconfig",
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    // The service worker runs in its own global scope, not a browser tab:
+    // "webworker" replaces "dom" instead of adding to it, since the two
+    // declare conflicting globals (e.g. what `self` is) and cannot coexist
+    // in one TS program.
+    "lib": ["webworker", "esnext"]
+  },
+  "include": ["src/app/sw.ts"],
+  "exclude": ["node_modules"]
+}

@@ -42,3 +42,9 @@ next-env.d.ts
 
 # but keep the documented template
 !.env.example
+
+# Serwist: built from src/app/sw.ts, regenerated on every production build.
+/public/sw.js
+/public/sw.js.map
+/public/swe-worker-*.js
+/public/swe-worker-*.js.map

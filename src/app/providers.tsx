@@ -9,6 +9,8 @@ import {
 } from "@tanstack/react-query";
 import { ReactQueryDevtools } from "@tanstack/react-query-devtools";
 import { ThemeProvider } from "next-themes";
+import { OfflineBanner } from "@/components/offline-banner";
+import { RegisterServiceWorker } from "@/app/register-service-worker";
 import { Toaster } from "@/components/ui/sonner";
 import { currentUserQuery } from "@/features/auth/queries";
 import {
@@ -82,6 +84,8 @@ export function Providers({ children }: { children: ReactNode }) {
       <QueryClientProvider client={queryClient}>
         {/* Top, not bottom: the bottom belongs to the navigation bar. */}
         <Toaster position="top-right" />
+        <OfflineBanner />
+        <RegisterServiceWorker />
         {children}
         {/* Dev only. Parked above the bottom bar and the "+" button, where the
             default corner would cover the Perfil tab and swallow its taps. */}

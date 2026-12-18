@@ -4,14 +4,14 @@
   "private": true,
   "scripts": {
     "dev": "next dev -p 3001",
-    "build": "next build",
+    "build": "next build --webpack",
     "start": "next start",
     "lint": "eslint",
     "test": "vitest",
     "test:run": "vitest run",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "typecheck": "tsc --noEmit",
+    "typecheck": "tsc --noEmit && tsc --noEmit -p tsconfig.worker.json",
     "icons": "node scripts/generate-icons.mjs"
   },
   "dependencies": {
@@ -39,6 +39,7 @@
     "zustand": "^5.0.15"
   },
   "devDependencies": {
+    "@serwist/next": "^9.5.12",
     "@tanstack/eslint-plugin-query": "^5.103.1",
     "@tanstack/react-query-devtools": "^5.103.1",
     "@testing-library/dom": "^10.4.2",
@@ -56,6 +57,7 @@
     "png-to-ico": "^3.0.2",
     "prettier": "^3.9.8",
     "prettier-plugin-tailwindcss": "^0.8.1",
+    "serwist": "^9.5.12",
     "sharp": "^0.35.4",
     "typescript": "^5",
     "vitest": "^5.0.1"
